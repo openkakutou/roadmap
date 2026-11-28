@@ -1,5 +1,5 @@
 ---
-status: todo
+status: done
 ---
 # Scope the tag battle mode
 
@@ -9,3 +9,6 @@ Decision `030`: tag battle is no longer a repo but a future mode definition in `
 ## Acceptance Criteria
 - [ ] Scope note with engine prerequisites listed
 - [ ] Go/no-go recorded; `engine`/`game` backlog items created for the prerequisites
+
+## Notes
+- 2026-11-28: settled by decision `050` (every team mode, not tag only).
