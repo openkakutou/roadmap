@@ -23,6 +23,8 @@ import json
 import datetime
 import subprocess
 
+import versions
+
 REPOS_MD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "repos.md")
 
 # Domains the dashboard template knows how to group (see template.html's
@@ -146,6 +148,12 @@ def build(workspace_root):
             "pct_done": pct, "pending": pending,
         })
 
+    records = versions.collect(workspace_root)
+    out["versions"] = {
+        "lags": versions.lags(records),
+        "frozen": versions.frozen(records),
+        "up_to_date": sum(1 for r in records if r["behind"] == 0),
+    }
     out["totals"] = totals
     out["totals"]["total"] = sum(totals.values())
     out["recent_done_global"] = sorted(

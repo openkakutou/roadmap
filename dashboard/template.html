@@ -459,6 +459,11 @@ footer {
 
   <div id="domains"></div>
 
+  <section class="recent" id="lags-section">
+    <h2>Versions en retard</h2>
+    <ul class="recent-list" id="lags-list"></ul>
+  </section>
+
   <section class="recent">
     <h2>Dernières tâches terminées</h2>
     <ul class="recent-list" id="recent-list"></ul>
@@ -588,6 +593,32 @@ const DOMAIN_LABEL = {"shared": "Partagé", "character": "Character", "stage": "
 
     section.appendChild(grid);
     domainsEl.appendChild(section);
+  });
+
+  // versions left behind (frozen repos are listed apart, with their reason)
+  const lagsList = document.getElementById('lags-list');
+  const V = DATA.versions || { lags: [], frozen: [], up_to_date: 0 };
+  const behindText = r => r.used + ' → ' + r.latest + ' (' + r.behind + (r.behind > 1 ? ' versions' : ' version') + ')';
+  V.lags.forEach(r => {
+    const li = el('li');
+    li.appendChild(el('span', 'recent-repo', r.repo));
+    li.appendChild(el('span', '', r.producer + ' dans ' + r.file));
+    li.appendChild(el('span', 'recent-date', behindText(r)));
+    lagsList.appendChild(li);
+  });
+  if (!V.lags.length) {
+    const li = el('li');
+    li.appendChild(el('span', 'recent-repo', ''));
+    li.appendChild(el('span', '', 'Aucune version en retard (' + V.up_to_date + ' à jour).'));
+    li.appendChild(el('span', 'recent-date', ''));
+    lagsList.appendChild(li);
+  }
+  V.frozen.forEach(r => {
+    const li = el('li');
+    li.appendChild(el('span', 'recent-repo', r.repo));
+    li.appendChild(el('span', '', r.producer + ' dans ' + r.file + ' — figé : ' + r.frozen));
+    li.appendChild(el('span', 'recent-date', behindText(r)));
+    lagsList.appendChild(li);
   });
 
   // recent completions
