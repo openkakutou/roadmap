@@ -17,6 +17,15 @@ To find out first:
 
 🔒 MUST: strictly additive, MUGEN and Ikemen GO characters behave as before.
 
+## What was found (2026-12-31)
+Read in [the manual](https://fightingengine.com/docs/files.html), in the licence of the release and in the files of FightMan, version 0.1.0 of 2026-12-25; the program was not run.
+- **Format**: text only. Moves, commands and settings are sections of `key = value`, documented by examples; the model, the skeleton and the poses are JSON. 60 frames a second, distances in metres. No formal description, and the version is a first one that may change.
+- **FightMan**: 1,646 triangles, 58 joints, one texture; its headband is two chains of bones that swing; hit boxes are spheres, capsules, boxes or lines held by bones; side steps, throws in pairs, wall and floor reactions, a second form (`blaze`). Some motions are on another skeleton and must be carried over to his.
+- **Licence**: the software is proprietary; a project may include its templates and sample scripts. No licence is named for the model of FightMan.
+- **Other characters**: a fan page lists one, King, taken from Tekken 3.
+
+Decision of the Product Owner (2026-12-31): convert these characters for our own tests, in private repositories, never distributed. `character-fightman` holds the files of the first. Converting comes first; reading the format as it is stays open.
+
 ## Acceptance Criteria
-- [ ] The questions above are answered with their sources, and the Product Owner decides whether to go on
+- [x] The questions above are answered with their sources, and the Product Owner decides whether to go on
 - [ ] If so, one sample character stands, walks and hits in OpenKakutou, and what is not supported is listed
