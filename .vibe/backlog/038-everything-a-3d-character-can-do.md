@@ -19,10 +19,17 @@ Known gaps of the reader (`game/native/internal/model3d`, read on 2026-12-31):
 | effects drawn from sprites | item 034 |
 | one plane | side steps, item 036 |
 
-Order proposed: convert FightMan (item 035), then take the gaps one by one, by what it shows wrong on the screen.
+Seen by playing FightMan (2026-12-31, the full list is `GAPS.md` in his private repository), the most visible first:
+
+1. effects in 3D (item 034) and ribbons that follow a limb;
+2. a state starts at once in its first pose: no blend from the pose before, over 1 to 10 frames in his files;
+3. the headband stays stiff;
+4. the camera does not turn around the fighters at the intro, the KO and the win.
+
+Order: FightMan is converted (item 035); the gaps are taken one by one in the order above.
 
 ## Acceptance Criteria
-- [ ] FightMan plays a match in OpenKakutou, and what differs from FightingEngine is listed
+- [x] FightMan plays a match in OpenKakutou, and what differs from FightingEngine is listed
 - [ ] Each gap above is done, or left out with its reason
 - [ ] Each thing added is shown by one of our own public characters and has a test
 - [ ] Nothing of a character that is not free is in a public repository

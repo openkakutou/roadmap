@@ -1,5 +1,5 @@
 ---
-status: todo
+status: done
 depends_on: []
 ---
 # Read the characters of FightingEngine
@@ -24,8 +24,8 @@ Read in [the manual](https://fightingengine.com/docs/files.html), in the licence
 - **Licence**: the software is proprietary; a project may include its templates and sample scripts. No licence is named for the model of FightMan.
 - **Other characters**: a fan page lists one, King, taken from Tekken 3.
 
-Decision of the Product Owner (2026-12-31): convert these characters for our own tests, in private repositories, never distributed. `character-fightman` holds the files of the first. Converting comes first; reading the format as it is stays open.
+Decision of the Product Owner (2026-12-31): convert these characters for our own tests, in private repositories, never distributed. `character-fightman` holds the files of the first. Converting was done the same day: he plays whole matches in the native game, against himself and against Kakou. Reading the format as it is stays an idea, with no item: it would be asked for by the Product Owner.
 
 ## Acceptance Criteria
 - [x] The questions above are answered with their sources, and the Product Owner decides whether to go on
-- [ ] If so, one sample character stands, walks and hits in OpenKakutou, and what is not supported is listed
+- [x] If so, one sample character stands, walks and hits in OpenKakutou, and what is not supported is listed (`GAPS.md` of `character-fightman`)
